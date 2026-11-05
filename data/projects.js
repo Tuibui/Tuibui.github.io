@@ -94,7 +94,13 @@ window.PORTFOLIO = {
         { src: "media/images/naprock-procon-2026/photo-03.jpg",
           caption: { en: "Quadruped hardware and programming setup", th: "ฮาร์ดแวร์หุ่นยนต์สี่ขาและชุดเขียนโปรแกรม" } },
         { src: "media/images/naprock-procon-2026/photo-04.jpg",
-          caption: { en: "Motion control development and testing", th: "พัฒนาและทดสอบระบบควบคุมการเคลื่อนไหว" } }
+          caption: { en: "Motion control development and testing", th: "พัฒนาและทดสอบระบบควบคุมการเคลื่อนไหว" } },
+        { src: "media/images/naprock-procon-2026/photo-05.jpg",
+          caption: { en: "Presenting the project at NAPROCK ProCon", th: "นำเสนอโปรเจกต์ที่ NAPROCK ProCon" } },
+        { src: "media/images/naprock-procon-2026/photo-06.jpg",
+          caption: { en: "The team with the Special Prize certificate", th: "ทีมพร้อมประกาศนียบัตรรางวัลพิเศษ" } },
+        { src: "media/images/naprock-procon-2026/photo-07.jpg",
+          caption: { en: "Team members at the contest auditorium", th: "สมาชิกทีมในหอประชุมการแข่งขัน" } }
       ],
       videos: [
         { src: "media/videos/naprock-procon-2026-demo-01.mp4",
