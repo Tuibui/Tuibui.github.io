@@ -60,6 +60,57 @@ window.PORTFOLIO = {
   // Newest first. Each block is one project; separate blocks with a comma.
   projects: [
     {
+      id: "naprock-procon-2026",
+      title: { en: "18th NAPROCK ProCon — 12-DOF Quadruped", th: "18th NAPROCK ProCon — หุ่นยนต์สี่ขา 12 DOF" },
+      year: "Oct 2026",
+      role: {
+        en: "Team member: Python and ROS 2/C++ motion control, kinematics, gait and posture control",
+        th: "สมาชิกทีม: พัฒนาระบบควบคุมการเคลื่อนไหวด้วย Python และ ROS 2/C++ รวมถึงจลนศาสตร์ การเดิน และการควบคุมท่าทาง"
+      },
+      status: { en: "Special Prize", th: "รางวัลพิเศษ (Special Prize)" },
+      stack: ["Python", "ROS 2", "C++", "Kinematics", "Gait Control"],
+      cover: "media/images/naprock-procon-2026/photo-01.jpg",
+      summary: {
+        en: "Special Prize at the 18th NAPROCK ProCon in Takamatsu, Japan. Programmed motion control for a 12-DOF quadruped.",
+        th: "รางวัลพิเศษจากการแข่งขัน 18th NAPROCK ProCon ที่ทาคามัตสึ ประเทศญี่ปุ่น พัฒนาระบบควบคุมการเคลื่อนไหวของหุ่นยนต์สี่ขา 12 DOF"
+      },
+      description: {
+        en: [
+          "Our team received a Special Prize at the 18th NAPROCK International Programming Contest (ProCon) in Takamatsu, Japan, in October 2026.",
+          "As a team member, I programmed Python and ROS 2/C++ motion control for a 12-DOF quadruped, including kinematics, gait and posture control."
+        ],
+        th: [
+          "ทีมได้รับรางวัลพิเศษ (Special Prize) ในการแข่งขัน 18th NAPROCK International Programming Contest (ProCon) ที่เมืองทาคามัตสึ ประเทศญี่ปุ่น ในเดือนตุลาคม 2026",
+          "ในฐานะสมาชิกทีม รับผิดชอบการเขียนโปรแกรมควบคุมการเคลื่อนไหวของหุ่นยนต์สี่ขา 12 DOF ด้วย Python และ ROS 2/C++ ครอบคลุมจลนศาสตร์ การเดิน และการควบคุมท่าทาง"
+        ]
+      },
+      repo: "https://github.com/Tuibui/pkun",
+      demo: "",
+      images: [
+        { src: "media/images/naprock-procon-2026/photo-01.jpg",
+          caption: { en: "Quadruped demonstration at the NAPROCK ProCon booth", th: "สาธิตหุ่นยนต์สี่ขาที่บูธ NAPROCK ProCon" } },
+        { src: "media/images/naprock-procon-2026/photo-02.jpg",
+          caption: { en: "18th NAPROCK ProCon Special Prize certificate", th: "ประกาศนียบัตรรางวัลพิเศษ 18th NAPROCK ProCon" } },
+        { src: "media/images/naprock-procon-2026/photo-03.jpg",
+          caption: { en: "Quadruped hardware and programming setup", th: "ฮาร์ดแวร์หุ่นยนต์สี่ขาและชุดเขียนโปรแกรม" } },
+        { src: "media/images/naprock-procon-2026/photo-04.jpg",
+          caption: { en: "Motion control development and testing", th: "พัฒนาและทดสอบระบบควบคุมการเคลื่อนไหว" } }
+      ],
+      videos: [
+        { src: "media/videos/naprock-procon-2026-demo-01.mp4",
+          poster: "media/images/naprock-procon-2026/video-poster-01.jpg",
+          caption: { en: "Quadruped motion demonstration 1", th: "สาธิตการเคลื่อนไหวของหุ่นยนต์สี่ขา 1" } },
+        { src: "media/videos/naprock-procon-2026-demo-02.mp4",
+          poster: "media/images/naprock-procon-2026/video-poster-02.jpg",
+          caption: { en: "Quadruped motion demonstration 2", th: "สาธิตการเคลื่อนไหวของหุ่นยนต์สี่ขา 2" } },
+        { src: "media/videos/naprock-procon-2026-demo-03.mp4",
+          poster: "media/images/naprock-procon-2026/video-poster-03.jpg",
+          caption: { en: "Quadruped motion demonstration 3", th: "สาธิตการเคลื่อนไหวของหุ่นยนต์สี่ขา 3" } }
+      ],
+      source: []
+    },
+
+    {
       id: "sunscope-3d",
       title: "SunScope 3D",
       year: "2026",

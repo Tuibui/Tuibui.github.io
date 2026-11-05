@@ -1,0 +1,3 @@
+# Original camera uploads stay local; publish optimized copies under media/.
+/IMG_*.mov
+/IMG_*.jpeg
