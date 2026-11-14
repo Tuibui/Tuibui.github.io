@@ -60,6 +60,57 @@ window.PORTFOLIO = {
   // Newest first. Each block is one project; separate blocks with a comma.
   projects: [
     {
+      id: "esp32-motor-controller",
+      title: { en: "ESP32 DC Motor Controller", th: "บอร์ดควบคุมมอเตอร์ DC ด้วย ESP32" },
+      year: { en: "Nov 2026", th: "พ.ย. 2569" },
+      role: {
+        en: "Electronics design: schematic, PCB layout and design-rule verification",
+        th: "ออกแบบวงจร วางอุปกรณ์ เดินลาย PCB และตรวจสอบกฎการออกแบบ"
+      },
+      status: { en: "PCB layout complete; prototype testing pending", th: "ออกแบบ PCB เสร็จแล้ว รอผลิตและทดสอบต้นแบบ" },
+      stack: ["KiCad", "ESP32", "DRV8871", "USB-C", "CP2102N"],
+      cover: "media/images/esp32-motor-controller/pcb-render.webp",
+      summary: {
+        en: "A 100 × 80 mm, two-layer PCB for a 12 V brushed DC motor, with an ESP32, a nominal 2 A current limit and USB-C programming.",
+        th: "PCB สองชั้นขนาด 100 × 80 มม. สำหรับมอเตอร์ DC แบบแปรงถ่าน 12 V ใช้ ESP32 ตั้งขีดจำกัดกระแสประมาณ 2 A และเขียนโปรแกรมผ่าน USB-C"
+      },
+      description: {
+        en: [
+          "This controller combines an ESP32-WROOM-32 with a DRV8871 H-bridge for bidirectional motor control. A 32.4 kΩ resistor sets a nominal current-chopping threshold of about 1.98 A; it is not a strict 2.00 A ceiling.",
+          "The power section converts 12 V to 5 V with an LM2596 buck converter, then to 3.3 V with an LD1117 regulator. The layout includes wide motor-current paths, ground pours, thermal vias and four M3 mounting holes. The ESP32 antenna extends beyond the board edge.",
+          "A CP2102N USB-to-UART bridge provides firmware upload and Serial Monitor access through USB-C. A two-transistor DTR/RTS circuit supports automatic bootloader entry, alongside manual BOOT/RESET buttons and a backup UART header. USB-C carries data only; the board still requires a 12 V supply.",
+          "KiCad ERC and PCB DRC pass with zero violations, zero unconnected items and zero schematic mismatches. The schematic, layout and fabrication outputs are available below. The board has not yet been manufactured or tested; continuous 2 A operation still needs prototype and temperature testing."
+        ],
+        th: [
+          "บอร์ดนี้ใช้ ESP32-WROOM-32 ร่วมกับ H-bridge รุ่น DRV8871 เพื่อควบคุมทิศทางมอเตอร์ ตัวต้านทาน 32.4 kΩ กำหนดจุดเริ่มจำกัดกระแสที่ประมาณ 1.98 A ตามค่าพิกัด ซึ่งไม่ใช่การรับประกันว่ากระแสจะไม่เกิน 2.00 A",
+          "ภาคจ่ายไฟลดแรงดัน 12 V เป็น 5 V ด้วย LM2596 และลดต่อเป็น 3.3 V ด้วย LD1117 ออกแบบลายทองแดงสำหรับกระแสมอเตอร์ พื้นที่กราวด์และรู via สำหรับระบายความร้อน พร้อมรูยึด M3 สี่จุด โดยวางส่วนเสาอากาศของ ESP32 ให้ยื่นพ้นขอบบอร์ด",
+          "ใช้ CP2102N แปลง USB เป็น UART เพื่ออัปโหลดโปรแกรมและดู Serial Monitor ผ่าน USB-C พร้อมวงจรทรานซิสเตอร์สองตัวที่ใช้ DTR/RTS เข้าโหมดอัปโหลดอัตโนมัติ มีปุ่ม BOOT/RESET และขา UART สำรอง โดย USB-C ใช้รับส่งข้อมูลเท่านั้น บอร์ดยังต้องจ่ายไฟ 12 V แยก",
+          "ผ่านการตรวจ ERC และ DRC ใน KiCad โดยไม่พบข้อผิดพลาด สายที่ยังไม่เชื่อมต่อ หรือการเชื่อมต่อที่ไม่ตรงกับ schematic ดาวน์โหลดวงจร PCB และไฟล์ผลิตได้ด้านล่าง ขณะนี้ยังไม่ได้ผลิตหรือทดสอบฮาร์ดแวร์ จึงต้องทดสอบต้นแบบและอุณหภูมิก่อนใช้งานที่กระแส 2 A ต่อเนื่อง"
+        ]
+      },
+      repo: "",
+      demo: "",
+      downloads: [
+        { label: { en: "KiCad project", th: "ไฟล์โครงการ KiCad" }, url: "source/esp32-motor-controller/kicad-project.zip" },
+        { label: { en: "Gerber files", th: "ไฟล์ผลิต Gerber" }, url: "source/esp32-motor-controller/gerbers.zip" },
+        { label: { en: "Schematic PDF", th: "วงจร PDF" }, url: "source/esp32-motor-controller/schematic.pdf" }
+      ],
+      images: [
+        { src: "media/images/esp32-motor-controller/pcb-render.webp",
+          caption: { en: "3D render of the completed PCB layout; hardware has not yet been built", th: "ภาพเรนเดอร์ 3 มิติของ PCB ที่ออกแบบเสร็จแล้ว ยังไม่ได้ผลิตฮาร์ดแวร์" } },
+        { src: "media/images/esp32-motor-controller/pcb-layout.webp",
+          caption: { en: "Routed front copper, ground fill and component references", th: "ลายทองแดงด้านหน้า พื้นที่กราวด์ และหมายเลขอ้างอิงอุปกรณ์" } },
+        { src: "media/images/esp32-motor-controller/schematic.svg",
+          caption: { en: "Complete schematic, including USB-C, auto-boot, power regulation and the motor driver", th: "วงจรทั้งหมด รวม USB-C วงจรเข้าโหมดอัปโหลด ภาคจ่ายไฟ และวงจรขับมอเตอร์" } }
+      ],
+      videos: [],
+      sourceLabel: { en: "Design notes", th: "บันทึกการออกแบบ" },
+      source: [
+        { path: "source/esp32-motor-controller/README.md" }
+      ]
+    },
+
+    {
       id: "naprock-procon-2026",
       title: { en: "18th NAPROCK ProCon — 12-DOF Quadruped", th: "18th NAPROCK ProCon — หุ่นยนต์สี่ขา 12 DOF" },
       year: "Oct 2026",

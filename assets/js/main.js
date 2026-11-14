@@ -186,8 +186,11 @@
 
     var btns = (p.repo ? '<a class="btn" ' + linkAttrs(p.repo) + ">" + esc(L("repo")) + "</a>" : "") +
       (p.demo ? '<a class="btn outline" ' + linkAttrs(p.demo) + ">" + esc(L("demo")) + "</a>" : "") +
+      (p.downloads || []).map(function (d) {
+        return '<a class="btn outline" ' + linkAttrs(d.url) + ' download>' + esc(t(d.label)) + "</a>";
+      }).join("") +
       ((p.source || []).length && mediaItems(p).length
-        ? '<button type="button" class="btn outline" data-src>' + esc(L(showSource ? "images" : "source")) + "</button>" : "");
+        ? '<button type="button" class="btn outline" data-src>' + esc(showSource ? L("images") : (t(p.sourceLabel) || L("source"))) + "</button>" : "");
 
     app.innerHTML =
       '<div class="screen">' +

@@ -54,6 +54,17 @@ In `data/projects.js` any text can be `"same in both"` or
 GitHub Pages cannot list a folder's contents, so a file that is not listed in
 `projects.js` will not appear on the site.
 
+For downloadable design files, add a `downloads` array to the project:
+
+```js
+downloads: [
+  { label: { en: "KiCad project", th: "ไฟล์โครงการ KiCad" }, url: "source/my-tool/kicad-project.zip" }
+]
+```
+
+Projects with a source viewer can optionally set `sourceLabel`, for example
+`{ en: "Design notes", th: "บันทึกการออกแบบ" }`, to label its toggle button.
+
 Video options:
 
 ```js
