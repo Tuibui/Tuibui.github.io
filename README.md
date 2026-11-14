@@ -91,6 +91,17 @@ python3 -m http.server 8000
 
 ## Publish on GitHub Pages
 
+After changing project data, JavaScript or CSS, run this before committing:
+
+```sh
+python3 tools/update_asset_versions.py
+```
+
+It adds a content hash to shared asset URLs in all three HTML pages. When an
+updated page loads, the browser requests the matching scripts and stylesheet
+instead of reusing older cached files. This prevents an old project list from
+showing “Project not found” for a newly added project. No build step is needed.
+
 1. Create a repo named `<your-username>.github.io` (site at
    `https://<your-username>.github.io`), or any name (site at
    `https://<your-username>.github.io/<repo>/`).
