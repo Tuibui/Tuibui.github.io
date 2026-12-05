@@ -153,7 +153,7 @@
       '<td class="c-img">' + (cover ? '<img src="' + esc(cover) + '" alt="" loading="lazy">' : '<span class="ph"></span>') + "</td>" +
       '<td class="c-main"><h3><a href="' + projectHref(p) + '">' + esc(t(p.title)) + "</a></h3>" +
         "<p>" + esc(t(p.summary)) + "</p></td>" +
-      '<td class="c-stack tags">' + esc((p.stack || []).join(" \u00b7 ")) + "</td>" +
+      '<td class="c-stack tags">' + (p.stack || []).map(function (x) { return '<span class="t">' + esc(x) + "</span>"; }).join(" ") + "</td>" +
       '<td class="c-date">' + esc(t(p.year)) + "</td>" +
       "</tr>";
   }
@@ -290,6 +290,8 @@
           "</div>"
         : "") +
       "</div>";
+    var cur = pane.querySelector('.thumbs [aria-current="true"]');
+    if (cur) cur.parentNode.scrollLeft = cur.offsetLeft - cur.parentNode.offsetLeft - 40;
   }
 
   function initSource(sources) {
