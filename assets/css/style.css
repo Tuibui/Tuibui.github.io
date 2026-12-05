@@ -146,7 +146,8 @@ button { font: inherit; color: inherit; }
   grid-template-columns: auto minmax(0, 1fr);
   gap: clamp(40px, 5vw, 80px);
   align-items: start;
-  align-content: center;
+  align-content: safe center;  /* never clip the top; scroll instead if a short screen can't fit it */
+  overflow-y: auto;
 }
 .hero-photo { margin: 0; }
 .hero-photo img {
@@ -175,17 +176,18 @@ button { font: inherit; color: inherit; }
 .intro p:first-child { color: var(--ink); }
 
 /* Facts as a datasheet spec table */
-.facts { margin: min(26px, 3vh) 0 0; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.facts { margin: min(24px, 2.6vh) 0 0; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
 .facts > div {
   display: grid;
   grid-template-columns: 150px 1fr;
   gap: 16px;
   align-items: baseline;
-  padding: min(10px, 1.3vh) 0;
+  padding: min(9px, 1vh) 0;
+  line-height: 1.35;
 }
 .facts > div + div { border-top: 1px solid var(--hair); }
 .facts dt { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--ink-2); }
-.facts dd { margin: 0; font-size: clamp(16px, min(1.3vw, 2.3vh), 18px); font-weight: 500; line-height: 1.45; }
+.facts dd { margin: 0; font-size: clamp(15px, min(1.3vw, 2.3vh), 18px); font-weight: 500; line-height: 1.35; }
 
 /* ---------- Buttons: plain rectangles ---------- */
 

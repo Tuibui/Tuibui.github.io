@@ -24,26 +24,30 @@ window.PORTFOLIO = {
       line2: "",   // optional second line
       intro: {
         en: [
-          "I am a recent Mechatronics Engineering graduate from KOSEN-KMITL, " +
-          "seeking a position as a Robotics Software Engineer.",
-          "Over five years of study I have built several projects that bring together " +
-          "mechanical design, electronics and programming. You can explore them in the Projects menu."
+          "Mechatronics Engineering student with hands-on experience in electrical design, " +
+          "mechanical design, and embedded systems, developed through extracurricular projects and competitions.",
+          "Seeking a position as an R&D Engineer, with a focus on hardware development, testing, and system integration."
         ],
         th: [
-          "สำเร็จการศึกษาสาขาวิศวกรรมเมคคาทรอนิกส์จาก KOSEN-KMITL " +
-          "และกำลังมองหางานในตำแหน่ง Robotics Software Engineer",
-          "ตลอด 5 ปีของการศึกษา ได้ทำโปรเจกต์หลายชิ้นที่ผสานงานออกแบบเครื่องกล " +
-          "งานไฟฟ้า และการเขียนโปรแกรมเข้าด้วยกัน ดูผลงานทั้งหมดได้ที่เมนู ผลงาน"
+          "นักศึกษาวิศวกรรมเมคคาทรอนิกส์ที่มีประสบการณ์ลงมือทำจริงด้านการออกแบบวงจรไฟฟ้า " +
+          "การออกแบบเครื่องกล และระบบสมองกลฝังตัว จากโปรเจกต์นอกหลักสูตรและการแข่งขัน",
+          "กำลังมองหางานในตำแหน่ง R&D Engineer โดยเน้นการพัฒนาฮาร์ดแวร์ การทดสอบ และการรวมระบบ"
         ]
       },
-      // Short facts shown under the intro (2-4 rows look best)
+      // Short facts shown under the intro; skills follow the resume's Technical Skills
       facts: [
         { label: { en: "Education", th: "การศึกษา" },
-          value: { en: "KOSEN-KMITL, Mechatronics", th: "KOSEN-KMITL เมคคาทรอนิกส์" } },
-        { label: { en: "Skills", th: "ทักษะ" },
-          value: "C++, Python, ROS 2, MoveIt 2, Gazebo, OpenCV, SolidWorks, KiCad, Linux (Ubuntu)" },
-        { label: { en: "Seeking", th: "ตำแหน่งที่สนใจ" },
-          value: "Robotics Software Engineer" }
+          value: { en: "KOSEN-KMITL, Mechatronics Engineering", th: "KOSEN-KMITL วิศวกรรมเมคคาทรอนิกส์" } },
+        { label: { en: "CAD", th: "CAD" },
+          value: "Altium Designer, SOLIDWORKS" },
+        { label: { en: "Embedded", th: "ระบบฝังตัว" },
+          value: "Arduino, ESP32, Raspberry Pi, NVIDIA Jetson" },
+        { label: { en: "Programming", th: "การเขียนโปรแกรม" },
+          value: "Python, C++, PLC Ladder Logic (GX Works3)" },
+        { label: { en: "Robotics", th: "หุ่นยนต์" },
+          value: "ROS 2, Gazebo, Nav2" },
+        { label: { en: "OS", th: "ระบบปฏิบัติการ" },
+          value: "Windows, Linux (Ubuntu)" }
       ],
       buttons: []   // e.g. { label: "GitHub", url: "https://github.com/Tuibui" }
     },
