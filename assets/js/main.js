@@ -20,7 +20,10 @@
   var UI = {
     en: {
       home: "Home", projects: "Projects",
-      brand: "{name}'s Portfolio",
+      brand: "{name}'s Portfolio", portfolio: "Portfolio",
+      index: "Index", no: "No.", project: "Project", date: "Date",
+      dwg: "Dwg no.", sheet: "Sheet", of: "of", fig: "Fig.", details: "Details",
+      view_projects: "View projects",
       projects_lead: "Robots, mechanisms, circuits and code. Open a project for photos, video and source.",
       year: "Year", role: "Role", stack: "Stack", status: "Status", repo: "Repository", demo: "Demo",
       images: "Photos", source: "Source code",
@@ -33,7 +36,10 @@
     },
     th: {
       home: "หน้าแรก", projects: "ผลงาน",
-      brand: "พอร์ตโฟลิโอ {name}",
+      brand: "พอร์ตโฟลิโอ {name}", portfolio: "พอร์ตโฟลิโอ",
+      index: "สารบัญ", no: "ลำดับ", project: "ผลงาน", date: "วันที่",
+      dwg: "รหัส", sheet: "แผ่นที่", of: "จาก", fig: "รูปที่", details: "รายละเอียด",
+      view_projects: "ดูผลงานทั้งหมด",
       projects_lead: "หุ่นยนต์ กลไก วงจร และโค้ด เปิดผลงานเพื่อดูรูปภาพ วิดีโอ และซอร์สโค้ด",
       year: "ปี", role: "หน้าที่", stack: "เครื่องมือ", status: "สถานะ", repo: "Repository", demo: "เดโม",
       images: "รูปภาพ", source: "ซอร์สโค้ด",
@@ -87,6 +93,8 @@
     return [].concat(list || []).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
   }
 
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
   function socialIcons() {
     return (owner.socials || []).map(function (s) {
       return '<a class="social" ' + linkAttrs(s.url) + ' aria-label="' + esc(t(s.label)) +
@@ -101,6 +109,7 @@
     var active = PAGE === "project" ? "projects" : PAGE;
 
     $("site-header").innerHTML = '<header class="site-header">' +
+      '<a class="brand" href="index.html">' + esc(t(owner.name)) + " <span>/ " + esc(L("portfolio")) + "</span></a>" +
       '<nav class="nav-links">' + NAV.map(function (n) {
         return '<a href="' + n.href + '"' + (n.key === active ? ' class="active"' : "") + ">" + esc(L(n.key)) + "</a>";
       }).join("") + "</nav>" +
@@ -117,32 +126,36 @@
     document.title = L("brand").replace("{name}", t(owner.name));
     app.innerHTML =
       '<div class="screen hero">' +
-        '<div class="hero-photo"><img src="' + esc(owner.photo) + '" alt="' + esc(t(owner.name)) + '"></div>' +
+        '<figure class="hero-photo"><img src="' + esc(owner.photo) + '" alt="' + esc(t(owner.name)) + '"></figure>' +
         '<div class="hero-text">' +
-          (hero.eyebrow ? '<div class="eyebrow">' + esc(t(hero.eyebrow)) + "</div>" : "") +
-          "<h1>" + esc(t(hero.line1)) + (t(hero.line2) ? "<br>" + esc(t(hero.line2)) : "") + "</h1>" +
+          '<div class="label"><span class="num">01</span>' + esc(t(hero.line1)) + (t(hero.line2) ? " " + esc(t(hero.line2)) : "") + "</div>" +
+          "<h1>" + esc(t(owner.name)) + "</h1>" +
           '<div class="intro">' + paras(t(hero.intro)) + "</div>" +
           ((hero.facts || []).length ? '<dl class="facts">' + hero.facts.map(function (f) {
             return "<div><dt>" + esc(t(f.label)) + "</dt><dd>" + esc(t(f.value)) + "</dd></div>";
           }).join("") + "</dl>" : "") +
-          ((hero.buttons || []).length ? '<div class="btn-col">' + hero.buttons.map(function (b) {
-            return '<a class="btn" ' + linkAttrs(b.url) + ">" + esc(t(b.label)) + "</a>";
-          }).join("") + "</div>" : "") +
+          '<div class="btn-row">' +
+            (projects.length ? '<a class="btn" href="projects.html">' + esc(L("view_projects")) + " (" + projects.length + ") \u2192</a>" : "") +
+            (hero.buttons || []).map(function (b) {
+              return '<a class="btn outline" ' + linkAttrs(b.url) + ">" + esc(t(b.label)) + "</a>";
+            }).join("") +
+          "</div>" +
         "</div>" +
       "</div>";
   }
 
   /* ---------- Projects (scrolling grid) ---------- */
 
-  function card(p) {
+  function indexRow(p, i) {
     var cover = p.cover || (p.images && p.images[0] && p.images[0].src) || "";
-    return '<a class="card" href="' + projectHref(p) + '">' +
-      '<div class="card-img">' + (cover ? '<img src="' + esc(cover) + '" alt="" loading="lazy">' : "") + "</div>" +
-      '<div class="card-body">' + (t(p.year) ? '<span class="year-label">' + esc(t(p.year)) + "</span>" : "") +
-      "<h3>" + esc(t(p.title)) + "</h3>" +
-      "<p>" + esc(t(p.summary)) + "</p>" +
-      '<div class="tags">' + esc((p.stack || []).join("  /  ")) + "</div>" +
-      "</div></a>";
+    return "<tr>" +
+      '<td class="c-num">' + pad2(i + 1) + "</td>" +
+      '<td class="c-img">' + (cover ? '<img src="' + esc(cover) + '" alt="" loading="lazy">' : '<span class="ph"></span>') + "</td>" +
+      '<td class="c-main"><h3><a href="' + projectHref(p) + '">' + esc(t(p.title)) + "</a></h3>" +
+        "<p>" + esc(t(p.summary)) + "</p></td>" +
+      '<td class="c-stack tags">' + esc((p.stack || []).join(" \u00b7 ")) + "</td>" +
+      '<td class="c-date">' + esc(t(p.year)) + "</td>" +
+      "</tr>";
   }
 
   function renderProjects(app) {
@@ -151,9 +164,13 @@
     document.body.classList.add("scroll-page");
     app.innerHTML =
       '<div class="screen">' +
-        '<div class="screen-head"><div><h1>' + esc(L("projects")) + '</h1><p class="lead">' + esc(L("projects_lead")) + "</p></div></div>" +
-        (projects.length ? '<div class="cards">' + projects.map(card).join("") + "</div>"
-                         : '<p class="lead">' + esc(L("no_projects")) + "</p>") +
+        '<div class="screen-head"><div class="label"><span class="num">02</span>' + esc(L("index")) + "</div>" +
+          "<h1>" + esc(L("projects")) + '</h1><p class="lead">' + esc(L("projects_lead")) + "</p></div>" +
+        (projects.length
+          ? '<table class="index"><thead><tr><th>' + esc(L("no")) + "</th><th></th><th>" + esc(L("project")) +
+            '</th><th class="c-stack">' + esc(L("stack")) + "</th><th>" + esc(L("date")) + "</th></tr></thead><tbody>" +
+            projects.map(indexRow).join("") + "</tbody></table>"
+          : '<p class="lead">' + esc(L("no_projects")) + "</p>") +
       "</div>";
   }
 
@@ -194,24 +211,38 @@
 
     app.innerHTML =
       '<div class="screen">' +
-        '<div class="screen-head"><div><a class="back" href="projects.html">' + esc(L("all_projects")) + "</a>" +
-          (t(p.year) ? '<span class="year-label">' + esc(t(p.year)) + "</span>" : "") +
-          "<h1>" + esc(t(p.title)) + "</h1></div></div>" +
+        '<div class="screen-head"><div class="head-meta"><a class="back" href="projects.html">' + esc(L("all_projects")) + "</a>" +
+          '<span class="mono">' + esc(L("sheet")) + " " + pad2(index + 1) + " / " + pad2(projects.length) + "</span>" +
+          (t(p.year) ? '<span class="stamp">' + esc(t(p.year)) + "</span>" : "") +
+          "</div><h1>" + esc(t(p.title)) + "</h1></div>" +
         '<div class="screen-body detail' + (hasLeft ? "" : " text-only") + '">' +
           (hasLeft ? '<div class="detail-media" id="pane"></div>' : "") +
           '<div class="detail-text scroll-y">' +
-            '<p class="lead">' + esc(t(p.summary)) + "</p>" + paras(t(p.description)) +
-            '<table class="kv">' +
-              "<tr><th>" + esc(L("year")) + "</th><td>" + esc(t(p.year)) + "</td></tr>" +
-              (p.role ? "<tr><th>" + esc(L("role")) + "</th><td>" + esc(t(p.role)) + "</td></tr>" : "") +
-              (p.status ? "<tr><th>" + esc(L("status")) + "</th><td>" + esc(t(p.status)) + "</td></tr>" : "") +
-              ((p.stack || []).length ? "<tr><th>" + esc(L("stack")) + "</th><td>" + esc(p.stack.join(", ")) + "</td></tr>" : "") +
-            "</table>" + (btns ? '<div class="btn-row">' + btns + "</div>" : "") +
+            '<p class="lead">' + esc(t(p.summary)) + "</p>" +
+            titleBlock(p, index) +
+            '<div class="label">' + esc(L("details")) + "</div>" +
+            paras(t(p.description)) +
+            (btns ? '<div class="btn-row">' + btns + "</div>" : "") +
           "</div>" +
         "</div>" +
       "</div>";
 
     if (hasLeft) renderLeft(p);
+  }
+
+  // Boxed metadata grid, like the title block of an engineering drawing
+  function titleBlock(p, index) {
+    function cell(k, v, cls, span) {
+      return "<td" + (span ? ' colspan="2"' : "") + (cls ? ' class="' + cls + '"' : "") + '><span class="tb-k">' + esc(L(k)) +
+        '</span><span class="tb-v' + (cls === "id" || cls === "sheet" ? " mono" : "") + '">' + esc(v) + "</span></td>";
+    }
+    return '<table class="titleblock"><tbody>' +
+      "<tr>" + cell("date", t(p.year)) + (p.status ? cell("status", t(p.status)) : cell("status", "\u2014")) + "</tr>" +
+      (p.role ? "<tr>" + cell("role", t(p.role), "", true) + "</tr>" : "") +
+      ((p.stack || []).length ? "<tr>" + cell("stack", p.stack.join(", "), "", true) + "</tr>" : "") +
+      "<tr>" + cell("dwg", p.id, "id") +
+        cell("sheet", pad2(index + 1) + " " + L("of") + " " + pad2(projects.length), "sheet") + "</tr>" +
+      "</tbody></table>";
   }
 
   function renderLeft(p) {
@@ -250,7 +281,7 @@
 
     pane.innerHTML = '<div class="pane gallery">' +
       '<div class="stage">' + media + "</div>" +
-      '<div class="cap">' + esc(cap) + (items.length > 1 ? '<span class="count">' + (n + 1) + " / " + items.length + "</span>" : "") + "</div>" +
+      '<div class="cap"><span><b>' + esc(L("fig")) + " " + (n + 1) + (items.length > 1 ? "/" + items.length : "") + "</b>" + esc(cap) + "</span></div>" +
       (items.length > 1
         ? '<div class="gal-bar">' +
             '<button type="button" class="arrow icon' + (n > 0 ? "" : " disabled") + '" data-g="' + (n - 1) + '">\u2190</button>' +

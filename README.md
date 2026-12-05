@@ -1,14 +1,14 @@
 # Portfolio (GitHub Pages template)
 
 Static site, no build step. Plain HTML, CSS and JavaScript.
-Clean white layout, flat colors.
+Engineering-drawing look: paper and ink, one red accent, IBM Plex Sans + Mono. Flat colors, no gradients.
 
 ## Folder layout
 
 ```
 portfolio/
 |-- index.html              page 1: photo and headline
-|-- projects.html           page 2: project cards, 3 per screen
+|-- projects.html           page 2: project index table
 |-- project.html            one project: Overview / Images / Video / Source tabs
 |-- data/
 |   `-- projects.js         ALL CONTENT LIVES HERE - edit this file
