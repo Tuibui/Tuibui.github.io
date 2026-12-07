@@ -64,6 +64,49 @@ window.PORTFOLIO = {
   // Newest first. Each block is one project; separate blocks with a comma.
   projects: [
     {
+      id: "stm32-imu-board",
+      title: { en: "STM32F411 IMU Board", th: "บอร์ด IMU ด้วย STM32F411" },
+      year: "2026",
+      role: {
+        en: "Side project (self-study): schematic capture and two-layer PCB layout in Altium Designer",
+        th: "โปรเจกต์ส่วนตัว (ศึกษาด้วยตนเอง): ออกแบบวงจรและวาง PCB สองชั้นใน Altium Designer"
+      },
+      status: { en: "Schematic and PCB layout designed", th: "ออกแบบวงจรและ PCB แล้ว" },
+      stack: ["Altium Designer", "STM32F411", "MPU-6050", "USB", "SWD"],
+      cover: "media/images/stm32-imu-board/pcb-render.png",
+      summary: {
+        en: "A self-study board that pairs an STM32F411 microcontroller with an MPU-6050 motion sensor, powered and connected over USB.",
+        th: "บอร์ดที่ออกแบบเพื่อศึกษาด้วยตนเอง ใช้ไมโครคอนโทรลเลอร์ STM32F411 ร่วมกับเซนเซอร์วัดการเคลื่อนไหว MPU-6050 จ่ายไฟและเชื่อมต่อผ่าน USB"
+      },
+      description: {
+        en: [
+          "I designed this board on my own to learn STM32 hardware design and PCB layout in Altium Designer, from schematic to a routed two-layer board.",
+          "An STM32F411CEU6 runs from a 24 MHz crystal. USB data lines go straight to the MCU's USB pins (PA11/PA12), and 5 V from USB passes through a ferrite bead to an AMS1117-3.3 regulator that supplies the 3.3 V rail, with a power LED.",
+          "The MPU-6050 accelerometer and gyroscope connects over I²C (PB6/PB7) with 2.2 kΩ pull-up resistors, and its interrupt line goes to PB8.",
+          "A TC2030 Tag-Connect footprint provides SWD programming and debugging (SWDIO, SWCLK, SWO, NRST). BOOT0 and NRST have their own resistor networks, a 6-pin JST-GH connector breaks out PA4–PA7, and a second LED is available as a status indicator for firmware."
+        ],
+        th: [
+          "ออกแบบบอร์ดนี้ด้วยตนเองเพื่อศึกษาการออกแบบฮาร์ดแวร์ STM32 และการวาง PCB ใน Altium Designer ตั้งแต่เขียนวงจรจนถึงเดินลายบอร์ดสองชั้น",
+          "ใช้ STM32F411CEU6 กับคริสตัล 24 MHz สายข้อมูล USB ต่อเข้าขา USB ของไมโครคอนโทรลเลอร์ (PA11/PA12) โดยตรง ไฟ 5 V จาก USB ผ่าน ferrite bead ไปยังเรกูเลเตอร์ AMS1117-3.3 เพื่อจ่ายไฟ 3.3 V พร้อม LED แสดงสถานะไฟ",
+          "เซนเซอร์ความเร่งและไจโรสโคป MPU-6050 เชื่อมต่อผ่าน I²C (PB6/PB7) พร้อมตัวต้านทาน pull-up 2.2 kΩ และต่อสัญญาณ interrupt เข้าขา PB8",
+          "มี footprint ของ TC2030 Tag-Connect สำหรับเขียนโปรแกรมและดีบักผ่าน SWD (SWDIO, SWCLK, SWO, NRST) ขา BOOT0 และ NRST มีวงจรตัวต้านทานของตัวเอง คอนเนกเตอร์ JST-GH 6 ขาต่อขา PA4–PA7 ออกมาใช้งาน และมี LED อีกดวงไว้แสดงสถานะจากเฟิร์มแวร์"
+        ]
+      },
+      repo: "",
+      demo: "",
+      images: [
+        { src: "media/images/stm32-imu-board/pcb-render.png",
+          caption: { en: "3D view of the PCB in Altium Designer", th: "ภาพ 3 มิติของ PCB ใน Altium Designer" } },
+        { src: "media/images/stm32-imu-board/pcb-layout.png",
+          caption: { en: "Two-layer routing: top copper in red, bottom copper in blue", th: "การเดินลายสองชั้น ทองแดงด้านบนสีแดง ด้านล่างสีน้ำเงิน" } },
+        { src: "media/images/stm32-imu-board/schematic.png",
+          caption: { en: "Schematic: USB and 3.3 V supply, MPU-6050, STM32F411", th: "วงจร: USB และภาคจ่ายไฟ 3.3 V, MPU-6050, STM32F411" } }
+      ],
+      videos: [],
+      source: []
+    },
+
+    {
       id: "esp32-motor-controller",
       title: { en: "ESP32 DC Motor Controller", th: "บอร์ดควบคุมมอเตอร์ DC ด้วย ESP32" },
       year: { en: "Nov 2026", th: "พ.ย. 2569" },
