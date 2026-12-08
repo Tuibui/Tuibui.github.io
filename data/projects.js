@@ -272,6 +272,90 @@ window.PORTFOLIO = {
     },
 
     {
+      id: "air-purifier-pm25",
+      title: { en: "PM2.5 Air Purifier with Closed-Loop Fan Control", th: "เครื่องฟอกอากาศควบคุมความเร็วพัดลมตามค่าฝุ่น PM2.5" },
+      year: "2026",
+      role: {
+        en: "Part-time freelance: 3D-printed housing, ESP32 motor-driver circuit and PID fan control",
+        th: "งานฟรีแลนซ์: ออกแบบตัวเครื่องพิมพ์ 3 มิติ วงจรขับมอเตอร์ด้วย ESP32 และระบบควบคุมพัดลมแบบ PID"
+      },
+      stack: ["ESP32", "PM2.5 Sensor", "Motor Driver", "PID Control", "3D Printing"],
+      cover: "media/images/air-purifier-pm25/photo-01.jpg",
+      summary: {
+        en: "Freelance air purifier: a 3D-printed housing, an ESP32 motor-driver circuit with a PM2.5 sensor, and PID control that sets fan speed from the dust reading.",
+        th: "งานฟรีแลนซ์เครื่องฟอกอากาศ ออกแบบตัวเครื่องพิมพ์ 3 มิติ วงจรขับมอเตอร์ด้วย ESP32 พร้อมเซนเซอร์ PM2.5 และระบบควบคุมแบบ PID ที่ปรับความเร็วพัดลมตามค่าฝุ่น"
+      },
+      description: {
+        en: [
+          "This was a part-time freelance job. I designed the air purifier's 3D-printed housing, its ESP32-based motor-driver circuit, and the control system that runs the fan.",
+          "The octagonal housing is printed in sections. A 12 V, 80 W fan mounts on top, and the base holds the electronics: an ESP32, a motor driver for the fan, a PM2.5 sensor, a switching power supply and lever connectors for power distribution. A 16×2 LCD on the front shows the PM2.5 level and the motor speed.",
+          "The ESP32 reads the PM2.5 concentration and drives the fan through the motor driver. A PID controller closes the loop: it compares the measured dust level with the target and adjusts the fan speed, so the fan speeds up when PM2.5 rises and slows down as the air clears."
+        ],
+        th: [
+          "งานนี้เป็นงานฟรีแลนซ์ รับผิดชอบออกแบบตัวเครื่องฟอกอากาศที่พิมพ์ 3 มิติ วงจรขับมอเตอร์ที่ใช้ ESP32 และระบบควบคุมการทำงานของพัดลม",
+          "ตัวเครื่องทรงแปดเหลี่ยมพิมพ์แยกเป็นชิ้น ด้านบนติดพัดลม 12 V 80 W ส่วนฐานใส่ชุดอิเล็กทรอนิกส์ ได้แก่ ESP32 โมดูลขับมอเตอร์พัดลม เซนเซอร์ PM2.5 แหล่งจ่ายไฟสวิตชิง และขั้วต่อสายแบบก้านโยกสำหรับแจกจ่ายไฟ ด้านหน้ามีจอ LCD 16×2 แสดงค่าฝุ่น PM2.5 และความเร็วมอเตอร์",
+          "ESP32 อ่านค่าความเข้มข้นของ PM2.5 แล้วสั่งพัดลมผ่านโมดูลขับมอเตอร์ โดยใช้ตัวควบคุม PID แบบวงปิด เปรียบเทียบค่าฝุ่นที่วัดได้กับค่าเป้าหมายแล้วปรับความเร็วพัดลม เมื่อค่า PM2.5 สูงขึ้นพัดลมจะหมุนเร็วขึ้น และลดความเร็วลงเมื่ออากาศสะอาดขึ้น"
+        ]
+      },
+      repo: "",
+      demo: "",
+      images: [
+        { src: "media/images/air-purifier-pm25/photo-01.jpg",
+          caption: { en: "12 V, 80 W fan mounted on the 3D-printed octagonal housing", th: "พัดลม 12 V 80 W ติดบนตัวเครื่องทรงแปดเหลี่ยมที่พิมพ์ 3 มิติ" } },
+        { src: "media/images/air-purifier-pm25/photo-02.jpg",
+          caption: { en: "Electronics bay: ESP32, motor driver, PM2.5 sensor, power supply and lever connectors", th: "ช่องอิเล็กทรอนิกส์: ESP32 โมดูลขับมอเตอร์ เซนเซอร์ PM2.5 แหล่งจ่ายไฟ และขั้วต่อสายแบบก้านโยก" } },
+        { src: "media/images/air-purifier-pm25/photo-03.jpg",
+          caption: { en: "Powered up for testing; the front LCD shows PM2.5 and motor speed", th: "เปิดเครื่องทดสอบ จอ LCD ด้านหน้าแสดงค่าฝุ่น PM2.5 และความเร็วมอเตอร์" } }
+      ],
+      videos: [],
+      source: []
+    },
+
+    {
+      id: "esp32-sensor-box-build",
+      title: { en: "ESP32 Sensor Box: Enclosure, Wiring and Testing", th: "กล่องเซนเซอร์ ESP32: ออกแบบกล่อง เดินสาย และทดสอบ" },
+      year: "2026",
+      role: {
+        en: "Part-time freelance: enclosure design, soldering, wiring, testing and debugging",
+        th: "งานฟรีแลนซ์: ออกแบบกล่อง บัดกรี เดินสาย ทดสอบ และดีบัก"
+      },
+      stack: ["3D Printing", "Soldering", "Wiring", "ESP32", "Testing & Debugging"],
+      cover: "media/images/esp32-sensor-box-build/photo-03.jpg",
+      summary: {
+        en: "Freelance build of an ESP32-based device: I designed the 3D-printed enclosure, then soldered, wired, tested and debugged the assembled unit.",
+        th: "งานฟรีแลนซ์ประกอบอุปกรณ์ที่ใช้ ESP32 รับผิดชอบออกแบบกล่องพิมพ์ 3 มิติ บัดกรี เดินสาย ทดสอบ และดีบักเครื่องที่ประกอบเสร็จ"
+      },
+      description: {
+        en: [
+          "This was a part-time freelance job. My part covered the physical build: designing the enclosure, soldering, wiring, and then testing and debugging the finished unit.",
+          "I designed a 3D-printed hinged enclosure. The base holds the main PCB with the ESP32 board, the power modules and a microSD module; the lid carries an OLED display, two push buttons and an indicator LED.",
+          "I soldered the components and modules onto the PCB and wired the lid to the main board, using heat-shrink sleeves and cable ties so the box can open and close without strain on the joints.",
+          "After assembly I tested the unit with its external sensor probe connected, then traced and fixed wiring and connection faults until it worked as expected."
+        ],
+        th: [
+          "งานนี้เป็นงานฟรีแลนซ์ ส่วนที่รับผิดชอบคืองานประกอบตัวเครื่อง ได้แก่ ออกแบบกล่อง บัดกรี เดินสาย และทดสอบกับดีบักเครื่องที่ประกอบเสร็จ",
+          "ออกแบบกล่องแบบฝาพับที่พิมพ์ด้วยเครื่องพิมพ์ 3 มิติ ฐานกล่องใส่ PCB หลักที่มีบอร์ด ESP32 โมดูลจ่ายไฟ และโมดูล microSD ส่วนฝากล่องติดจอ OLED ปุ่มกดสองปุ่ม และ LED แสดงสถานะ",
+          "บัดกรีอุปกรณ์และโมดูลลงบน PCB และเดินสายจากฝากล่องไปยังบอร์ดหลัก ใช้ท่อหดและเคเบิลไทร์จัดสาย เพื่อให้เปิดปิดกล่องได้โดยไม่ดึงจุดบัดกรี",
+          "หลังประกอบเสร็จ ทดสอบเครื่องโดยต่อหัววัดเซนเซอร์ภายนอก จากนั้นไล่หาและแก้ปัญหาการเดินสายและจุดเชื่อมต่อจนเครื่องทำงานได้ตามที่ต้องการ"
+        ]
+      },
+      repo: "",
+      demo: "",
+      images: [
+        { src: "media/images/esp32-sensor-box-build/photo-01.jpg",
+          caption: { en: "Main PCB before soldering", th: "PCB หลักก่อนบัดกรี" } },
+        { src: "media/images/esp32-sensor-box-build/photo-02.jpg",
+          caption: { en: "Modules soldered and wired inside the 3D-printed enclosure", th: "โมดูลที่บัดกรีและเดินสายแล้วในกล่องพิมพ์ 3 มิติ" } },
+        { src: "media/images/esp32-sensor-box-build/photo-03.jpg",
+          caption: { en: "Wiring between the lid and the ESP32 main board, bundled with heat-shrink and cable ties", th: "สายระหว่างฝากล่องกับบอร์ดหลัก ESP32 จัดด้วยท่อหดและเคเบิลไทร์" } },
+        { src: "media/images/esp32-sensor-box-build/photo-04.jpg",
+          caption: { en: "Testing and debugging with the external sensor probe connected", th: "ทดสอบและดีบักโดยต่อหัววัดเซนเซอร์ภายนอก" } }
+      ],
+      videos: [],
+      source: []
+    },
+
+    {
       id: "remote-button-presser",
       title: { en: "Remote Button Pressing Machine", th: "เครื่องกดปุ่มรีโมตอัตโนมัติ" },
       year: "2025",
