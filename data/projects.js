@@ -111,8 +111,8 @@ window.PORTFOLIO = {
       title: { en: "ESP32 DC Motor Controller", th: "บอร์ดควบคุมมอเตอร์ DC ด้วย ESP32" },
       year: { en: "Nov 2026", th: "พ.ย. 2569" },
       role: {
-        en: "Electronics design: schematic, PCB layout and design-rule verification",
-        th: "ออกแบบวงจร วางอุปกรณ์ เดินลาย PCB และตรวจสอบกฎการออกแบบ"
+        en: "Side project (self-study): schematic, PCB layout and design-rule verification in KiCad",
+        th: "โปรเจกต์ส่วนตัว (ศึกษาด้วยตนเอง): ออกแบบวงจร วางอุปกรณ์ เดินลาย PCB และตรวจสอบกฎการออกแบบใน KiCad"
       },
       status: { en: "PCB layout complete; prototype testing pending", th: "ออกแบบ PCB เสร็จแล้ว รอผลิตและทดสอบต้นแบบ" },
       stack: ["KiCad", "ESP32", "DRV8871", "USB-C", "CP2102N"],
@@ -123,13 +123,13 @@ window.PORTFOLIO = {
       },
       description: {
         en: [
-          "This controller combines an ESP32-WROOM-32 with a DRV8871 H-bridge for bidirectional motor control. A 32.4 kΩ resistor sets a nominal current-chopping threshold of about 1.98 A; it is not a strict 2.00 A ceiling.",
+          "I designed this board on my own as a self-study project. It combines an ESP32-WROOM-32 with a DRV8871 H-bridge for bidirectional motor control. A 32.4 kΩ resistor sets a nominal current-chopping threshold of about 1.98 A; it is not a strict 2.00 A ceiling.",
           "The power section converts 12 V to 5 V with an LM2596 buck converter, then to 3.3 V with an LD1117 regulator. The layout includes wide motor-current paths, ground pours, thermal vias and four M3 mounting holes. The ESP32 antenna extends beyond the board edge.",
           "A CP2102N USB-to-UART bridge provides firmware upload and Serial Monitor access through USB-C. A two-transistor DTR/RTS circuit supports automatic bootloader entry, alongside manual BOOT/RESET buttons and a backup UART header. USB-C carries data only; the board still requires a 12 V supply.",
           "KiCad ERC and PCB DRC pass with zero violations, zero unconnected items and zero schematic mismatches. The schematic, layout and fabrication outputs are available below. The board has not yet been manufactured or tested; continuous 2 A operation still needs prototype and temperature testing."
         ],
         th: [
-          "บอร์ดนี้ใช้ ESP32-WROOM-32 ร่วมกับ H-bridge รุ่น DRV8871 เพื่อควบคุมทิศทางมอเตอร์ ตัวต้านทาน 32.4 kΩ กำหนดจุดเริ่มจำกัดกระแสที่ประมาณ 1.98 A ตามค่าพิกัด ซึ่งไม่ใช่การรับประกันว่ากระแสจะไม่เกิน 2.00 A",
+          "ออกแบบบอร์ดนี้ด้วยตนเองเป็นโปรเจกต์ศึกษาส่วนตัว ใช้ ESP32-WROOM-32 ร่วมกับ H-bridge รุ่น DRV8871 เพื่อควบคุมทิศทางมอเตอร์ ตัวต้านทาน 32.4 kΩ กำหนดจุดเริ่มจำกัดกระแสที่ประมาณ 1.98 A ตามค่าพิกัด ซึ่งไม่ใช่การรับประกันว่ากระแสจะไม่เกิน 2.00 A",
           "ภาคจ่ายไฟลดแรงดัน 12 V เป็น 5 V ด้วย LM2596 และลดต่อเป็น 3.3 V ด้วย LD1117 ออกแบบลายทองแดงสำหรับกระแสมอเตอร์ พื้นที่กราวด์และรู via สำหรับระบายความร้อน พร้อมรูยึด M3 สี่จุด โดยวางส่วนเสาอากาศของ ESP32 ให้ยื่นพ้นขอบบอร์ด",
           "ใช้ CP2102N แปลง USB เป็น UART เพื่ออัปโหลดโปรแกรมและดู Serial Monitor ผ่าน USB-C พร้อมวงจรทรานซิสเตอร์สองตัวที่ใช้ DTR/RTS เข้าโหมดอัปโหลดอัตโนมัติ มีปุ่ม BOOT/RESET และขา UART สำรอง โดย USB-C ใช้รับส่งข้อมูลเท่านั้น บอร์ดยังต้องจ่ายไฟ 12 V แยก",
           "ผ่านการตรวจ ERC และ DRC ใน KiCad โดยไม่พบข้อผิดพลาด สายที่ยังไม่เชื่อมต่อ หรือการเชื่อมต่อที่ไม่ตรงกับ schematic ดาวน์โหลดวงจร PCB และไฟล์ผลิตได้ด้านล่าง ขณะนี้ยังไม่ได้ผลิตหรือทดสอบฮาร์ดแวร์ จึงต้องทดสอบต้นแบบและอุณหภูมิก่อนใช้งานที่กระแส 2 A ต่อเนื่อง"
